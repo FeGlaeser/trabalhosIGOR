@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1>Histórico de {{ a.nome }}</h1>
+<p>{{ a.especie }} {{ a.raca or '' }} — tutor: {{ a.tutor }}</p>
+<h2>Consultas (function <code>historico_completo_animal</code>)</h2>
+<table><tr><th>Data</th><th>Veterinário</th><th>Status</th><th>Motivo</th><th>Diagnóstico</th><th>Procedimentos</th><th>Medicamentos</th></tr>
+{% for c in consultas %}<tr><td>{{ c.data_hora.strftime('%d/%m/%Y %H:%M') }}</td><td>{{ c.veterinario }}</td><td>{{ c.status }}</td>
+<td>{{ c.motivo }}</td><td>{{ c.diagnostico or '' }}</td><td>{{ c.procedimentos or '' }}</td><td>{{ c.medicamentos or '' }}</td></tr>{% endfor %}
+</table>
+<h2>Registros automáticos (trigger de receita)</h2>
+<table><tr><th>Quando</th><th>Descrição</th></tr>
+{% for r in registros %}<tr><td>{{ r.registrado_em.strftime('%d/%m/%Y %H:%M') }}</td><td>{{ r.descricao }}</td></tr>{% endfor %}
+</table>{% endblock %}

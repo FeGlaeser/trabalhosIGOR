@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Clientes</h1>
+<form method="post" class="box">
+<input name="nome" placeholder="Nome" required>
+<input name="cpf" placeholder="CPF (11 dígitos)" required pattern="\d{11}">
+<input name="telefone" placeholder="Telefone" required>
+<input name="email" type="email" placeholder="E-mail (opcional)">
+<button>Cadastrar</button></form>
+<table><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>E-mail</th></tr>
+{% for c in clientes %}<tr><td>{{ c.nome }}</td><td>{{ c.cpf }}</td><td>{{ c.telefone }}</td><td>{{ c.email or '' }}</td></tr>{% endfor %}
+</table>{% endblock %}

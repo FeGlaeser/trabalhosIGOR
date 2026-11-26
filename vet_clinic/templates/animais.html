@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>Animais</h1>
+<form method="post" class="box">
+<select name="cliente_id" required><option value="">Tutor...</option>
+{% for c in clientes %}<option value="{{ c.id }}">{{ c.nome }}</option>{% endfor %}</select>
+<input name="nome" placeholder="Nome" required>
+<input name="especie" placeholder="Espécie (Cão, Gato...)" required>
+<input name="raca" placeholder="Raça">
+<input name="data_nascimento" type="date">
+<input name="peso_kg" type="number" step="0.01" min="0.01" placeholder="Peso (kg)">
+<button>Cadastrar</button></form>
+<table><tr><th>Nome</th><th>Espécie</th><th>Raça</th><th>Tutor</th><th></th></tr>
+{% for a in animais %}<tr><td>{{ a.nome }}</td><td>{{ a.especie }}</td><td>{{ a.raca or '' }}</td><td>{{ a.tutor }}</td>
+<td><a class="btn" href="{{ url_for('historico', aid=a.id) }}">Histórico</a></td></tr>{% endfor %}
+</table>{% endblock %}

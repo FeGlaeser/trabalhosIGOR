@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<h1>Atendimento — consulta #{{ c.id }}</h1>
+<p>{{ c.animal }} com {{ c.veterinario }} em {{ c.data_hora.strftime('%d/%m/%Y %H:%M') }} — {{ c.motivo }}</p>
+<form method="post" class="box">
+<textarea name="diagnostico" placeholder="Diagnóstico" required></textarea>
+<h3>Procedimentos</h3>
+{% for p in procedimentos %}<label><input type="checkbox" name="proc" value="{{ p.id }}"> {{ p.nome }} (R$ {{ '%.2f'|format(p.valor) }})
+ — qtd <input type="number" name="qtd_{{ p.id }}" value="1" min="1" style="width:60px"></label>{% endfor %}
+<h3>Receita (até 2 medicamentos)</h3>
+{% for i in range(2) %}
+<div><select name="med_id"><option value="">— nenhum —</option>
+{% for m in medicamentos %}<option value="{{ m.id }}">{{ m.nome }} ({{ m.apresentacao }})</option>{% endfor %}</select>
+<input name="posologia" placeholder="Posologia"> <input name="dias" type="number" min="1" placeholder="Dias" style="width:80px"></div>
+{% endfor %}
+<button>Finalizar atendimento</button></form>
+{% endblock %}

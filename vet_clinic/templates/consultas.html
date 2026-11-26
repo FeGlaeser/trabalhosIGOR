@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Consultas</h1>
+<table><tr><th>#</th><th>Data/hora</th><th>Animal</th><th>Veterinário</th><th>Status</th><th>Total (R$)</th><th></th></tr>
+{% for c in consultas %}<tr><td>{{ c.id }}</td><td>{{ c.data_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+<td>{{ c.animal }}</td><td>{{ c.veterinario }}</td><td><span class="tag">{{ c.status }}</span></td>
+<td>{{ '%.2f'|format(c.total) }}</td>
+<td>{% if c.status == 'AGENDADA' %}
+<a class="btn" href="{{ url_for('atendimento', cid=c.id) }}">Atender</a>
+<form method="post" action="{{ url_for('cancelar', cid=c.id) }}" style="display:inline"><button class="red">Cancelar</button></form>
+{% endif %}</td></tr>{% endfor %}
+</table>{% endblock %}

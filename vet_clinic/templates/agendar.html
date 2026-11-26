@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h1>Agendar consulta</h1>
+<form method="post" class="box">
+<select name="animal_id" required><option value="">Animal...</option>
+{% for a in animais %}<option value="{{ a.id }}">{{ a.nome }} ({{ a.tutor }})</option>{% endfor %}</select>
+<select name="veterinario_id" required><option value="">Veterinário...</option>
+{% for v in vets %}<option value="{{ v.id }}">{{ v.nome }} — {{ v.especialidade }} (R$ {{ '%.2f'|format(v.valor_consulta) }})</option>{% endfor %}</select>
+<input type="datetime-local" name="data_hora" required>
+<input name="motivo" placeholder="Motivo da consulta" required>
+<button>Agendar</button></form>
+<p>Consultas duram 30 min. Horário de funcionamento: 08:00–18:00.</p>
+{% endblock %}
